@@ -1,6 +1,6 @@
 # k-db-neo4j
 
-K0646 · 图查询客户端 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0646 · 图查询客户端 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 Neo4j Cypher 有向标签边模式匹配器，在限定跳数 max_hops 内搜索从起点经指定关系标签到达的唯一节点数。
 
@@ -11,7 +11,7 @@ Neo4j Cypher 有向标签边模式匹配器，在限定跳数 max_hops 内搜索
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import db_neo4j;`：
 
 ```sh
-k add kense-labs/k-db-neo4j --version "^0.1.0"
+k add kense-labs/k-db-neo4j --version "^0.1.1"
 k lock
 k audit
 ```
