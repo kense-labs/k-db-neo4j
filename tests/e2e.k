@@ -15,5 +15,8 @@ fn main() {
     let bad = db_neo4j::run_cypher(g, 12, 0, 1, 9);
     assert(!bad.ok && bad.rc == 2 && bad.req_id == 12);
     assert(db_neo4j::neo4j_diagnostic(bad.rc) == "hop depth out of supported bounds");
+    // edge coverage
+    let inv = db_neo4j::run_cypher(g, 0, 0, 1, 2);
+    assert(!inv.ok && inv.rc == 1 && db_neo4j::neo4j_diagnostic(inv.rc) == "invalid request id or start node");
     print("E2E OK");
 }
