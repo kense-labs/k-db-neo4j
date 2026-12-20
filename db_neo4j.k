@@ -1,7 +1,7 @@
 namespace db_neo4j;
 
 import std;
-import .internal.core;
+import .internal.db_neo4j_core;
 
 struct GraphDb {
     n:       i64     = 0,
@@ -34,6 +34,6 @@ fn run_cypher(g: GraphDb&, req_id: i64, start: i64, rel_label: i64, max_hops: i6
     if max_hops <= 0 || max_hops > 4 {
         return CypherResult { ok: false, rc: 2, req_id: req_id, matched_nodes: 0 };
     }
-    let m = core::bfs_labeled(start, g.n, rel_label, max_hops, g.adj_rel[..]);
+    let m = db_neo4j_core::bfs_labeled(start, g.n, rel_label, max_hops, g.adj_rel[..]);
     return CypherResult { ok: true, rc: 0, req_id: req_id, matched_nodes: m };
 }

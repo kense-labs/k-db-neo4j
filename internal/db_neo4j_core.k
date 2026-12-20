@@ -1,4 +1,4 @@
-namespace core;
+namespace db_neo4j_core;
 
 import std;
 
